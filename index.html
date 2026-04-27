@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>DS Advisors & Consulting - NGO & Business Consulting Firm</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0A4B7A;
+      --primary-dark: #063456;
+      --primary-light: #E8F0F8;
+      --secondary: #1E3A5F;
+      --accent: #2D7FB9;
+      --gray-50: #F9FBFD;
+      --gray-100: #F0F4F8;
+      --gray-200: #E4E9F0;
+      --gray-400: #9AA9B9;
+      --gray-500: #6B7A8A;
+      --gray-700: #2C3E50;
+      --gray-900: #1A2C3C;
+      --white: #FFFFFF;
+      --shadow-sm: 0 5px 20px rgba(0,0,0,0.04);
+      --shadow-md: 0 10px 35px rgba(0,0,0,0.08);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.12);
+      --transition: all 0.35s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--gray-700);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo {
+      font-family: 'Playfair Display', 'Inter', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 50px;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      box-shadow: 0 8px 20px rgba(10,75,122,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(10,75,122,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+    }
+
+    .section-subhead {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(10,75,122,0.1);
+      width: 100%;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .logo span {
+      color: var(--gray-900);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--gray-700);
+      transition: 0.25s;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--primary);
+      background: none;
+      border: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(120deg, #F4F9FF 0%, #FFFFFF 100%);
+      padding: 50px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 22px;
+      color: var(--gray-900);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(10,75,122,0.1);
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 25px;
+    }
+
+    .hero-stats-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 25px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 22px;
+      padding: 32px 28px;
+      transition: var(--transition);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .service-icon {
+      font-size: 2.3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+    }
+
+    /* Category Section */
+    .category-title {
+      margin: 50px 0 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--primary-light);
+      font-size: 1.6rem;
+      color: var(--secondary);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .feature-card {
+      background: var(--gray-50);
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      background: white;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
+    }
+
+    .feature-card i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* CTA */
+    .cta-block {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: 36px;
+    }
+
+    .cta-inner {
+      padding: 60px 45px;
+      text-align: center;
+      color: white;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .contact-form-card {
+      background: white;
+      border-radius: 26px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-200);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 50px;
+      border: 1px solid var(--gray-200);
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      border-radius: 20px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(10,75,122,0.1);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--gray-900);
+      color: #B0C4DE;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 35px;
+      padding: 55px 0 40px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #B0C4DE;
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #2C4F6E;
+      padding: 22px 0;
+      font-size: 0.8rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 32px; }
+      .nav-container { padding: 15px 32px; }
+    }
+
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container { padding: 15px 20px; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        gap: 16px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        margin: 0 20px;
+        width: calc(100% - 40px);
+        z-index: 999;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+      .features-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      .section-header h2 { font-size: 1.8rem; }
+      .hero-content h1 { font-size: 2rem; }
+      .cta-inner { padding: 40px 25px; }
+      .footer-content { flex-direction: column; gap: 28px; text-align: center; }
+      .footer-col { text-align: center; }
+      .contact-form-card { padding: 28px 22px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 18px; }
+      .btn { padding: 10px 20px; font-size: 0.8rem; }
+      .hero-stats-card { padding: 22px 18px; }
+      .service-card { padding: 25px 20px; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">DS <span>Advisors & Consulting</span></div>
+    <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Success</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content reveal">
+      <div class="hero-badge"><i class="fas fa-medal"></i> India's Most Trusted Consulting Firm</div>
+      <h1>Start & Grow Your NGO with Expert Legal Support</h1>
+      <p style="font-size: 1rem; color: var(--gray-500); margin-bottom: 28px;">NGO Registration, FCRA Compliance, Tax Advisory, Company Registration & End-to-End Consulting Services. Trusted by 850+ organizations.</p>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <button class="btn btn-primary"><i class="fas fa-calendar-check"></i> Free Consultation</button>
+        <button class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call Now</button>
+      </div>
+    </div>
+    <div class="hero-stats-card reveal">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; text-align: center;">
+        <div><i class="fas fa-building" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin-top: 8px;">850+</h3><p>NGOs Registered</p></div>
+        <div><i class="fas fa-chart-line" style="font-size: 2rem; color: var(--primary);"></i><h3>₹250Cr+</h3><p>Funds Compliant</p></div>
+        <div><i class="fas fa-user-check" style="font-size: 2rem; color: var(--primary);"></i><h3>98%</h3><p>Client Retention</p></div>
+        <div><i class="fas fa-globe" style="font-size: 2rem; color: var(--primary);"></i><h3>15+ Years</h3><p>Experience</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Our Expertise</span>
+      <h2>Comprehensive Consulting Services</h2>
+      <div class="section-subhead">End-to-end solutions for NGOs, Trusts, Societies & Businesses</div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="category-title"><i class="fas fa-hand-holding-heart" style="color: var(--primary); margin-right: 10px;"></i> NGO Registration Services</h3>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Trust Registration</h3><p>Complete trust registration with legal documentation</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-users"></i></div><h3>Society Registration</h3><p>Society registration under Societies Registration Act</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-building"></i></div><h3>Section 8 Company</h3><p>Non-profit company registration with MCA</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>NGO Darpan (NITI Aayog)</h3><p>NGO Darpan registration & listing</p></div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="category-title"><i class="fas fa-chart-pie" style="color: var(--primary); margin-right: 10px;"></i> Tax & Compliance Services</h3>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-file-invoice"></i></div><h3>12A & 80G Registration</h3><p>Income Tax exemptions for NGOs</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-globe-asia"></i></div><h3>FCRA Registration</h3><p>Foreign contribution registration & renewal</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-certificate"></i></div><h3>ISO Certification</h3><p>ISO 9001, 14001, 27001 certification</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-file-alt"></i></div><h3>Annual Compliance</h3><p>ITR filing, Audit reports, Documentation</p></div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="category-title"><i class="fas fa-building" style="color: var(--primary); margin-right: 10px;"></i> Company Registration</h3>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>Private Limited</h3><p>Private Limited Company Registration</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-handshake"></i></div><h3>LLP Registration</h3><p>Limited Liability Partnership</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-user"></i></div><h3>One Person Company</h3><p>OPC Registration for sole proprietors</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-university"></i></div><h3>NBFC Registration</h3><p>NBFC license & compliance</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background: var(--gray-50);">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="section-tag">Our Legacy</span>
+      <h2 style="font-size: 2.2rem; margin-bottom: 18px;">Setting Global Standards in NGO & Corporate Consulting</h2>
+      <p style="margin-bottom: 18px;">DS Advisors & Consulting Corporation is a premier firm serving nonprofits, businesses, and government projects across India. Our team includes chartered accountants, corporate lawyers, and ex-regulatory officials.</p>
+      <div class="about-stats-grid">
+        <div><i class="fas fa-trophy" style="color: var(--primary);"></i> <strong>Award-Winning</strong><br>Top Consultant 2024</div>
+        <div><i class="fas fa-clock" style="color: var(--primary);"></i> <strong>15+ Years</strong><br>Industry Leadership</div>
+        <div><i class="fas fa-users" style="color: var(--primary);"></i> <strong>40+ Experts</strong><br>Dedicated Team</div>
+        <div><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> <strong>Pan India</strong><br>5 Regional Offices</div>
+      </div>
+    </div>
+    <div class="reveal" style="background: linear-gradient(145deg, #E5F0FA, #FFFFFF); border-radius: 30px; padding: 40px; text-align: center;">
+      <i class="fas fa-chart-simple" style="font-size: 4rem; color: var(--primary);"></i>
+      <h3 style="margin: 20px 0 10px;">Ethics First | Innovation | Social Responsibility</h3>
+      <p>We connect right talent with right solutions for sustainable growth.</p>
+      <div style="margin-top: 18px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Expert Guidance<br><i class="fas fa-bolt" style="color: var(--primary); margin-top: 8px;"></i> Fast Processing<br><i class="fas fa-shield-alt" style="color: var(--primary); margin-top: 8px;"></i> Trusted Services</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Core Advantages</span>
+      <h2>Why Choose DS Advisors?</h2>
+      <div class="section-subhead">We deliver trust, speed, and excellence at every step</div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal"><i class="fas fa-gavel"></i><h4>Legal Excellence</h4><p>Specialized in NGO laws, FCRA & Tax regimes</p></div>
+      <div class="feature-card reveal"><i class="fas fa-rocket"></i><h4>Fast Turnaround</h4><p>Real-time dashboard, quick processing</p></div>
+      <div class="feature-card reveal"><i class="fas fa-file-signature"></i><h4>100% Compliance</h4><p>Audit-ready documentation</p></div>
+      <div class="feature-card reveal"><i class="fas fa-headset"></i><h4>Priority Support</h4><p>24/6 client assistance</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" style="background: var(--gray-50);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Client Success</span>
+      <h2>Trusted by Industry Leaders</h2>
+      <div class="section-subhead">What our clients say about their journey</div>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal"><i class="fas fa-quote-left" style="color: var(--primary); font-size: 1.6rem; opacity: 0.5;"></i><p style="margin: 14px 0;">“DS Advisors handled our FCRA registration seamlessly. Their expertise saved us months of delays.”</p><h4>— Meera Sharma</h4><span style="color: var(--gray-500); font-size: 0.8rem;">Uday Foundation</span></div>
+      <div class="testimonial-card reveal"><i class="fas fa-quote-left" style="color: var(--primary); font-size: 1.6rem; opacity: 0.5;"></i><p style="margin: 14px 0;">“From Section-8 registration to annual compliance, they have been our trusted partners for 5+ years.”</p><h4>— Anil Mehta</h4><span style="color: var(--gray-500); font-size: 0.8rem;">Care India Trust</span></div>
+      <div class="testimonial-card reveal"><i class="fas fa-quote-left" style="color: var(--primary); font-size: 1.6rem; opacity: 0.5;"></i><p style="margin: 14px 0;">“The team’s deep understanding of NGO laws and proactive advisory is unmatched.”</p><h4>— Dr. S. Rajan</h4><span style="color: var(--gray-500); font-size: 0.8rem;">Health Access Mission</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="cta-block reveal">
+    <div class="cta-inner">
+      <h2 style="font-size: 2rem;">Let's Build Your Organization's Future Together</h2>
+      <p style="margin: 16px 0; font-size: 0.95rem;">Get expert advice, transparent pricing, and end-to-end support.</p>
+      <button class="btn" style="background: white; color: var(--primary); border-radius: 60px; padding: 12px 34px;"><i class="fas fa-arrow-right"></i> Schedule a Free Call</button>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-form-card reveal">
+      <h3 style="font-size: 1.5rem; margin-bottom: 20px;">Request a Consultation</h3>
+      <form id="demoForm">
+        <div style="margin-bottom: 18px;"><input type="text" placeholder="Full Name *"></div>
+        <div style="margin-bottom: 18px;"><input type="tel" placeholder="Phone Number *"></div>
+        <div style="margin-bottom: 18px;"><input type="email" placeholder="Email Address"></div>
+        <div style="margin-bottom: 18px;"><textarea rows="4" placeholder="Tell us about your registration or compliance need..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-paper-plane"></i> Submit Enquiry</button>
+        <div style="margin-top: 15px; text-align: center; font-size: 0.8rem; color: var(--gray-400);">We'll respond within 2 hours</div>
+      </form>
+    </div>
+    <div class="reveal">
+      <span class="section-tag">Connect Directly</span>
+      <h2 style="font-size: 1.8rem; margin-bottom: 18px;">We're Here to Help</h2>
+      <div style="margin-bottom: 24px;"><i class="fas fa-phone-alt" style="color: var(--primary); width: 30px; font-size: 1.1rem;"></i> <strong>+91 11 4350 9988</strong> | <strong>+91 98100 45678</strong></div>
+      <div style="margin-bottom: 24px;"><i class="fas fa-envelope" style="color: var(--primary); font-size: 1.1rem;"></i> <strong>consult@dsadvisors.com</strong><br>support@dsadvisors.com</div>
+      <div style="margin-bottom: 24px;"><i class="fas fa-map-marker-alt" style="color: var(--primary); font-size: 1.1rem;"></i> <strong>Head Office:</strong> Nirman Vihar, New Delhi - 110001</div>
+      <div style="background: var(--primary-light); padding: 20px; border-radius: 22px;"><i class="fas fa-clock"></i> <strong>Hours:</strong> Monday – Saturday: 9:30 AM – 7:00 PM</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="logo" style="color: white; margin-bottom: 12px;">DS <span style="color: #8BB4D0;">Advisors</span></div>
+        <p style="font-size: 0.8rem; max-width: 240px;">Empowering nonprofits & businesses through legal excellence & strategic clarity.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <a href="#">NGO Registration</a>
+        <a href="#">FCRA Compliance</a>
+        <a href="#">Company Registration</a>
+        <a href="#">Tax Advisory</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 DS Advisors & Consulting Corporation. All Rights Reserved. | #EthicsFirst
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  mobileToggle?.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId !== '#') {
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  document.getElementById('demoForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('✅ Demo: This is a static preview. In the live website, this form will save data to admin panel and send email.');
+  });
+</script>
+</body>
+</html>
